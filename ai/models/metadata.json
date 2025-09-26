@@ -1,0 +1,108 @@
+{
+  "feature_columns": [
+    "traffic_rate",
+    "cpu_usage",
+    "mem_usage_bytes",
+    "shop_pods_ready",
+    "http_requests_total",
+    "http_5xx_errors",
+    "http_4xx_errors",
+    "http_p95_latency",
+    "http_p99_latency",
+    "http_avg_latency",
+    "network_rx_bytes",
+    "network_tx_bytes",
+    "pod_restart_count",
+    "disk_io_read",
+    "disk_io_write",
+    "open_file_descriptors",
+    "memory_working_set",
+    "cpu_throttle",
+    "is_fault"
+  ],
+  "total_features": 19,
+  "model_type": "Comprehensive Ensemble",
+  "dataset_info": {
+    "total_samples": 3050,
+    "scenarios": 6,
+    "scenario_distribution": {
+      "baseline": 800,
+      "cpu_stress": 600,
+      "memory_stress": 500,
+      "network_delay": 400,
+      "high_load": 400,
+      "pod_failures": 350
+    }
+  },
+  "ensemble_accuracy": 0.0,
+  "ensemble_precision": 0.0,
+  "ensemble_recall": 0.0,
+  "ensemble_f1": 0.0,
+  "ensemble_roc_auc": 0.0,
+  "individual_models": {
+    "rf": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "extra_trees": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "gb": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "logistic": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "svm": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "mlp": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    },
+    "adaboost": {
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "test_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0
+    }
+  },
+  "training_timestamp": "2025-09-22T22:47:40.150569"
+}

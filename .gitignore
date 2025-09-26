@@ -1,0 +1,73 @@
+# --- OS / Editor ---
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing / coverage / type checking
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*
+*.secrets*
+
+# --- Project specific ---
+artifacts/
+artifacts/**
+# Generated observability outputs
+observability.csv
+observability_*.csv
+
+# Locust artifacts (if generated)
+locust-*
+locustfile.report.html
+locustfile.stats.csv
+locustfile.failures.csv
+
+# Project documentation (exclude from git but keep locally)
+PROJECT_DOCUMENTATION.md
+DEMO_GUIDE.md
+MANUAL_DEMO_STEPS.md
+QUICK_DEMO_GUIDE.md
+DEMO_INSTRUCTIONS.md
+PROJECT_REPORT.md
+CODE_EXPLANATION.md
+PROJECT_SUMMARY.md
+TEST_RESULTS.md
+COMPREHENSIVE_REAL_TEST_RESULTS.md
+ULTIMATE_TEST_RESULTS.md
+EVERYTHING_EXPLAINED.md
+*.md
+!README.md
