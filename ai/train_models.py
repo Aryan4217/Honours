@@ -45,7 +45,8 @@ def load_dataset(csv_path: str) -> pd.DataFrame:
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"Dataset not found: {csv_path}")
     
-    df = pd.read_csv(csv_path)
+    # Skip comment lines that start with #
+    df = pd.read_csv(csv_path, comment='#')
     print(f"Dataset shape: {df.shape}")
     
     # Convert numeric columns
