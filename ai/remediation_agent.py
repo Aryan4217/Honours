@@ -3,7 +3,7 @@
 Remediation Agent for AI Observability Platform
 This works with actual website metrics and can fix real problems
 I built this to automatically fix issues when the AI detects them
-The safety mechanisms took a while to get right.
+Had to debug the safety mechanisms for a while to get them working right.
 """
 
 import requests
@@ -33,7 +33,7 @@ class RemediationAgent:
             
             print("Models loaded successfully")
         except Exception as e:
-            print(f"Error loading models: {e}")
+            print(f"Couldn't load models: {e}")
             self.ensemble = None
             self.anomaly_detector = None
             self.metadata = None
@@ -84,7 +84,7 @@ class RemediationAgent:
             return fault_detected, confidence, fault_type
             
         except Exception as e:
-            return False, 0.0, f"Prediction error: {e}"
+            return False, 0.0, f"Something went wrong: {e}"
     
     def remediate_fault(self, fault_type, metrics):
         """Execute remediation actions based on fault type"""
@@ -103,11 +103,11 @@ class RemediationAgent:
             else:
                 self._remediate_general()
                 
-            print("✅ Remediation completed")
+            print("Fixed")
             return True
             
         except Exception as e:
-            print(f"❌ Remediation failed: {e}")
+            print(f"Issue: {e}")
             return False
     
     def _remediate_cpu_stress(self):
@@ -199,7 +199,7 @@ class RemediationAgent:
                     print(f"   System normal (confidence: {confidence:.2%})")
                 
                 print("-" * 60)
-                time.sleep(10)  # Check every 10 seconds
+                time.sleep(10)  # Check every 10 seconds - this seemed like a good interval
                 
         except KeyboardInterrupt:
             print("\n\nMonitoring stopped by user")
