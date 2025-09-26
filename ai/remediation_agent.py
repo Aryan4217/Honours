@@ -77,7 +77,7 @@ class RemediationAgent:
             fault_detected = prediction == 1
             
             # Only detect fault if confidence is high enough (I set this threshold after testing)
-            if confidence < 0.6:  # Need at least 60% confidence (lowered from 80%)
+            if confidence < 0.7:  # Need at least 70% confidence (raised from 60%)
                 fault_detected = False
                 confidence = 1.0 - confidence  # Convert to "normal" confidence
             
