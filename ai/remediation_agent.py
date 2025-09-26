@@ -11,7 +11,13 @@ import subprocess
 import time
 import json
 import os
+import sys
 from pathlib import Path
+
+# Add the project root to the Python path
+project_root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(project_root))
+
 from ai.collect_metrics import collect_system_metrics, print_real_system_metrics
 from ai.safety_system import SafetyRails
 
