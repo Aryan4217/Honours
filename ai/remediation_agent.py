@@ -83,10 +83,10 @@ class RemediationAgent:
             
             # Also check if metrics clearly indicate a fault (manual override)
             if not fault_detected:
-                if (metrics.get('cpu_usage', 0) > 0.7 or  # Higher threshold for CPU
+                if (metrics.get('cpu_usage', 0) > 0.8 or  # Higher threshold for CPU
                     metrics.get('shop_pods_ready', 15) < 2 or
-                    metrics.get('http_p95_latency', 0) > 2.0 or  # Higher threshold for latency
-                    metrics.get('mem_usage_bytes', 0) > 2000000000):  # 2GB threshold (lowered)
+                    metrics.get('http_p95_latency', 0) > 3.0 or  # Higher threshold for latency
+                    metrics.get('mem_usage_bytes', 0) > 2000000000):  # 2GB threshold
                     fault_detected = True
                     confidence = 0.85  # High confidence for clear indicators
             
