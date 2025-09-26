@@ -172,8 +172,8 @@ class RemediationAgent:
         try:
             while True:
                 # Collect current metrics
-                print_real_system_metrics()
                 metrics = collect_system_metrics()
+                print_real_system_metrics(metrics)
                 
                 # Predict fault
                 fault_detected, confidence, fault_type = self.predict_fault(metrics)
