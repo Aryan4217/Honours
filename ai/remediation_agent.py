@@ -50,11 +50,13 @@ class RemediationAgent:
             return False, 0.0, "Models not loaded"
         
         try:
-            # Prepare features for prediction
+            # Prepare features for prediction (exclude is_fault as it's the target)
             feature_columns = self.metadata.get('feature_columns', [])
             features = []
             
             for col in feature_columns:
+                if col == 'is_fault':  # Skip the target variable
+                    continue
                 if col in metrics:
                     features.append(metrics[col])
                 else:

@@ -68,7 +68,7 @@ def load_dataset(csv_path: str) -> pd.DataFrame:
 
 def get_feature_columns(df: pd.DataFrame) -> list:
     """Get feature columns for training"""
-    exclude = {"timestamp", "scenario"}
+    exclude = {"timestamp", "scenario", "is_fault"}  # Exclude target variable
     features = [c for c in df.columns if c not in exclude]
     print(f"Features: {features}")
     return features
