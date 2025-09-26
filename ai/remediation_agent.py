@@ -173,7 +173,7 @@ class RemediationAgent:
                 fault_detected, confidence, fault_type = self.predict_fault(metrics)
                 
                 if fault_detected and confidence > 0.8:
-                    print(f"\n🚨 FAULT DETECTED: {fault_type}")
+                    print(f"\n FAULT DETECTED: {fault_type}")
                     print(f"   Confidence: {confidence:.2%}")
                     
                     # Check safety system

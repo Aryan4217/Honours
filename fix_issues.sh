@@ -84,7 +84,7 @@ if [ "$FAILING_PODS" -gt 0 ]; then
     echo ""
     echo " Attempting to restart failing pods..."
     kubectl delete pods -n shop --field-selector=status.phase!=Running 2>/dev/null || true
-    echo "�� Waiting for pods to restart..."
+    echo "Waiting for pods to restart..."
     sleep 10
 fi
 
