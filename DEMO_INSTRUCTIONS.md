@@ -195,29 +195,36 @@ kubectl rollout restart deployment -n shop --all
 ## Expected Results
 
 **Baseline (Normal):**
-- Website: HTTP 200, ~0.5s response time
-- AI Confidence: 85-95% normal
-- Pods: 15/15 ready
+- Website: HTTP 200, ~0.3s response time
+- AI Confidence: 70-80% normal (no fault detected)
+- Pods: 3/3 ready
+- CPU: ~0.1 cores
+- Memory: ~950MB
 
 **CPU Stress:**
-- Website: HTTP 200 but slow (~2-3s response time)
-- AI Detection: "CPU stress detected" 80-90% confidence
-- Remediation: Scales up frontend replicas
+- Website: HTTP 200 but slow or connection issues
+- AI Detection: "CPU stress detected" 95%+ confidence
+- CPU: ~0.7 cores (high)
+- Pods: 1/3 ready (scaled down)
+- Remediation: Scales up frontend replicas to 3
 
 **Memory Stress:**
-- Website: HTTP 500 or very slow
-- AI Detection: "Memory stress detected" 85-95% confidence
+- Website: HTTP 200 but slow
+- AI Detection: "Memory stress detected" 85%+ confidence
+- Memory: 2.5GB+ (high)
 - Remediation: Deletes memory stress pods
 
 **Network Delay:**
 - Website: HTTP 200 but slow (~2-4s response time)
-- AI Detection: "Network delay detected" 80-90% confidence
+- AI Detection: "Network delay detected" 85%+ confidence
+- P95 Latency: >2.0s
 - Remediation: Removes network policies
 
 **Pod Failure:**
-- Website: HTTP 500
-- AI Detection: "Pod failure detected" 90-95% confidence
-- Remediation: Restarts failed pods
+- Website: Connection refused or HTTP 500
+- AI Detection: "Pod failure detected" 95%+ confidence
+- Pods: <2 ready
+- Remediation: Restarts all deployments
 
 ## Success Criteria
 

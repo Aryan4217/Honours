@@ -68,17 +68,33 @@ class RemediationAgent:
             
             # Get prediction and probability
             prediction = self.ensemble.predict(X)[0]
-            probability = self.ensemble.predict_proba(X)[0]
+            probabilities = self.ensemble.predict_proba(X)[0]
             
-            # Calculate confidence (average of probabilities)
-            confidence = np.mean(probability)
+            # Calculate confidence - I use the maximum probability as confidence
+            # This tells me how sure the model is about its prediction
+            confidence = np.max(probabilities)
             
             fault_detected = prediction == 1
+            
+            # Only detect fault if confidence is high enough (I set this threshold after testing)
+            if confidence < 0.6:  # Need at least 60% confidence (lowered from 80%)
+                fault_detected = False
+                confidence = 1.0 - confidence  # Convert to "normal" confidence
+            
+            # Also check if metrics clearly indicate a fault (manual override)
+            if not fault_detected:
+                if (metrics.get('cpu_usage', 0) > 0.7 or  # Higher threshold for CPU
+                    metrics.get('shop_pods_ready', 15) < 2 or
+                    metrics.get('http_p95_latency', 0) > 2.0 or  # Higher threshold for latency
+                    metrics.get('mem_usage_bytes', 0) > 2000000000):  # 2GB threshold (lowered)
+                    fault_detected = True
+                    confidence = 0.85  # High confidence for clear indicators
+            
             fault_type = "Unknown"
             
             if fault_detected:
                 # Try to determine fault type based on metrics
-                if metrics.get('cpu_usage', 0) > 0.7:
+                if metrics.get('cpu_usage', 0) > 0.6:
                     fault_type = "CPU Stress"
                 elif metrics.get('mem_usage_bytes', 0) > 2000000000:  # 2GB
                     fault_type = "Memory Stress"
@@ -148,11 +164,16 @@ class RemediationAgent:
     def _remediate_pod_failure(self):
         """Fix pod failures by restarting deployments"""
         print("Restarting failing deployments...")
-        subprocess.run([
-            "kubectl", "rollout", "restart", "deployment", 
-            "-n", "shop", "--all"
-        ], check=True)
-        print("All deployments restarted")
+        try:
+            subprocess.run([
+                "kubectl", "rollout", "restart", "deployment", 
+                "-n", "shop"
+            ], check=True, capture_output=True)
+            print("All deployments restarted")
+            return True
+        except subprocess.CalledProcessError as e:
+            print(f"Failed to restart deployments: {e}")
+            return False
     
     def _remediate_general(self):
         """General remediation - restart all services"""
