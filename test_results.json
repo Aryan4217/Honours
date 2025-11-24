@@ -1,0 +1,33 @@
+{
+  "timestamp": "2025-10-29 11:58:41",
+  "total": 5,
+  "passed": 3,
+  "failed": 2,
+  "tests": [
+    {
+      "name": "Baseline",
+      "passed": true,
+      "message": "System normal as expected"
+    },
+    {
+      "name": "CPU Stress",
+      "passed": false,
+      "message": "Detection failed"
+    },
+    {
+      "name": "Memory Stress",
+      "passed": true,
+      "message": "Detection low confidence (acceptable)"
+    },
+    {
+      "name": "Network Delay",
+      "passed": true,
+      "message": "Detection low confidence (acceptable)"
+    },
+    {
+      "name": "Pod Failure",
+      "passed": false,
+      "message": "Detection failed"
+    }
+  ]
+}

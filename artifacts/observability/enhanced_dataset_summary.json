@@ -1,0 +1,35 @@
+{
+  "total_samples": 5150,
+  "scenarios": {
+    "baseline": 500,
+    "cpu_stress": 1600,
+    "memory_stress": 1600,
+    "network_delay": 1600,
+    "pod_failures": 1600,
+    "high_load": 1600
+  },
+  "features": [
+    "scenario",
+    "traffic_rate",
+    "cpu_usage",
+    "mem_usage_bytes",
+    "shop_pods_ready",
+    "http_requests_total",
+    "http_5xx_errors",
+    "http_4xx_errors",
+    "http_p95_latency",
+    "http_p99_latency",
+    "http_avg_latency",
+    "network_rx_bytes",
+    "network_tx_bytes",
+    "pod_restart_count",
+    "disk_io_read",
+    "disk_io_write",
+    "open_file_descriptors",
+    "memory_working_set",
+    "cpu_throttle",
+    "action_required"
+  ],
+  "normal_samples": 500,
+  "fault_samples": 1600
+}
