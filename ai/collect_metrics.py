@@ -72,26 +72,29 @@ def get_real_memory_usage():
 
 def test_real_website_performance():
     """Test actual website performance"""
-    try:
-        # Test response time
-        start_time = time.time()
-        response = requests.get("http://localhost:8080", timeout=10)
-        response_time = time.time() - start_time
-        
-        return {
-            'status_code': response.status_code,
-            'response_time': response_time,
-            'accessible': response.status_code == 200,
-            'content_length': len(response.content) if response.content else 0
-        }
-    except Exception as e:
-        print(f"Website test error: {e}")
-        return {
-            'status_code': 0,
-            'response_time': 999.0,
-            'accessible': False,
-            'content_length': 0
-        }
+    # Try up to 2 attempts to avoid transient port-forward flaps
+    last_error = None
+    for _ in range(2):
+        try:
+            start_time = time.time()
+            response = requests.get("http://localhost:8080", timeout=5)
+            response_time = time.time() - start_time
+            return {
+                'status_code': response.status_code,
+                'response_time': response_time,
+                'accessible': response.status_code == 200,
+                'content_length': len(response.content) if response.content else 0
+            }
+        except Exception as e:
+            last_error = e
+            time.sleep(0.5)
+    print(f"Website test error: {last_error}")
+    return {
+        'status_code': 0,
+        'response_time': 999.0,
+        'accessible': False,
+        'content_length': 0
+    }
 
 def get_real_network_metrics():
     """Get actual network metrics from kubectl"""

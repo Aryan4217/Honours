@@ -38,62 +38,50 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment files
+# Environment files / secrets
 .env
 .env.*
 *.secrets*
+*secret*
+*token*
+kubeconfig*
 
 # --- Project specific ---
 
-# Observability datasets - keep curated CSVs checked in, ignore temp/backups
-artifacts/**/*.tmp
-artifacts/**/*.temp
-artifacts/**/*.bak
-artifacts/**/*.backup
-artifacts/**/.DS_Store
+# Generated datasets (reproduce via collectors scripts)
+artifacts/observability/*.csv
+artifacts/observability/collected_metrics.csv
+artifacts/observability/*.csv.*
+
+# Runtime logs and transient outputs
+audit_log.json
+remediation_audit.log
+logs/
+runs/
+outputs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
 
 # Model weights / checkpoints are generated locally
 *.pkl
 *.joblib
 *.onnx
 ai/models/
+!ai/models/
 !ai/models/metadata.json
 models/
 checkpoints/
 
-# Training / inference outputs
-logs/
-runs/
-outputs/
-mlruns/
-*.jsonl
-
-# Locust or load-test leftovers (if generated)
+# Load testing leftovers
 locust-*
 locustfile.report.html
 locustfile.stats.csv
 locustfile.failures.csv
 
-# Local kube/prometheus credentials/config dumps
+# Local Prometheus dumps
 prometheus-local*.yml
 prometheus-local*.yaml
-kubeconfig*
-*secret*
-*token*
-
-# Project documentation (exclude from git but keep locally except README)
-documentation/
-PROJECT_DOCUMENTATION.md
-DEMO_GUIDE.md
-MANUAL_DEMO_STEPS.md
-QUICK_DEMO_GUIDE.md
-DEMO_INSTRUCTIONS.md
-PROJECT_REPORT.md
-CODE_EXPLANATION.md
-PROJECT_SUMMARY.md
-TEST_RESULTS.md
-COMPREHENSIVE_REAL_TEST_RESULTS.md
-ULTIMATE_TEST_RESULTS.md
-EVERYTHING_EXPLAINED.md
-*.md
-!README.md
+demo_results.md

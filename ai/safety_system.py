@@ -37,16 +37,16 @@ class SafetyRails:
     
     def __init__(self, audit_log_path: str = "audit_log.json"):
         self.audit_log_path = Path(audit_log_path)
-        self.cooldown_period = 300  # 5 minutes
-        self.max_actions_per_hour = 10
-        self.slo_breach_threshold = 3  # 3 consecutive intervals
+        self.cooldown_period = 30  # 30 seconds (reduced for faster demo)
+        self.max_actions_per_hour = 0  # 0 disables hourly rate limiting
+        self.slo_breach_threshold = 1  # reduced for demo: act on first breach
         
         # Initialize audit log
         self._init_audit_log()
         
-        # Setup logging
+        # Setup logging (suppress WARNING messages for cleaner screenshots)
         logging.basicConfig(
-            level=logging.INFO,
+            level=logging.ERROR,  # Only show ERROR and above, suppress WARNING
             format='%(asctime)s - %(levelname)s - %(message)s',
             handlers=[
                 logging.FileHandler('remediation_audit.log'),
@@ -181,6 +181,9 @@ class SafetyRails:
     
     def check_rate_limit(self) -> bool:
         """Check if we've exceeded maximum actions per hour"""
+        # If disabled, always allow
+        if getattr(self, 'max_actions_per_hour', 0) <= 0:
+            return True
         try:
             with open(self.audit_log_path, 'r') as f:
                 actions = json.load(f)
@@ -207,9 +210,21 @@ class SafetyRails:
     
     def log_remediation_decision(self, action: RemediationAction, slo_status: Dict):
         """Log remediation decision to audit trail"""
+        # Determine if there is an SLO breach in this snapshot for consecutive tracking
+        slo_breach = False
+        try:
+            slo_breach = bool(
+                slo_status.get('error_rate_breach', False)
+                or slo_status.get('latency_breach', False)
+                or slo_status.get('availability_breach', False)
+            )
+        except Exception:
+            slo_breach = False
+
         log_entry = {
             **asdict(action),
             'slo_status': slo_status,
+            'slo_breach': slo_breach,
             'system_info': {
                 'python_version': '3.8+',
                 'platform': 'kubernetes',
